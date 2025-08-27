@@ -1,0 +1,395 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stem 18 - Mapanaliksik Schedule</title>
+    <style>
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #e3f2fd, #90caf9);
+            color: #333;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #1a237e;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .box-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .box {
+            width: 200px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to right, #2196f3, #64b5f6);
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 10px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .box:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .schedule {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .schedule.active {
+            display: flex;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .meeting, .vacant {
+            margin: 10px 0;
+            padding: 15px 20px;
+            width: 340px;
+            border-radius: 10px;
+            font-size: 1rem;
+            text-align: left;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .meeting {
+            background: #e3f2fd;
+            color: #1a237e;
+        }
+
+        .vacant {
+            background: #c8e6c9;
+            color: #256029;
+            font-weight: bold;
+        }
+
+        .meeting a {
+            color: #2196f3;
+            text-decoration: none;
+        }
+
+        .meeting a:hover {
+            text-decoration: underline;
+        }
+
+        .back-button {
+            margin-top: 30px;
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(to right, #e53935, #ef5350);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .back-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+    </style>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body onload="setRandomBackground()">
+
+    <div class="container" id="home">
+        <h1>Select a Day</h1>
+
+        <div class="box-container">
+            <div class="box" onclick="showSchedule('monday')">Monday</div>
+            <div class="box" onclick="showSchedule('tuesday')">Tuesday</div>
+            <div class="box" onclick="showSchedule('wednesday')">Wednesday</div>
+            <div class="box" onclick="showSchedule('thursday')">Thursday</div>
+            <div class="box" onclick="showSchedule('friday')">Friday</div>
+        </div>
+    </div>
+
+    <!-- Monday Schedule -->
+    <div id="monday" class="schedule">
+        <h1>Monday's Schedule</h1>
+
+      <div class="meeting">
+  <div class="time">7:30 AM - 12:00 PM</div>
+  <div class="details">
+    <span class="subject"><a href="https://meet.google.com/rbi-xufc-ztx">General Biology</a></span>
+    <span class="room classroom">Room 5103</span>
+  </div>
+</div>
+
+        <div class="meeting">
+  <div class="time">1:30 PM - 4:30 PM</div>
+  <div class="details">
+    <span class="subject"><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1">CWT/LTS/ROTC</a></span>
+    <span class="room rotc">Social Hall</span>
+  </div>
+</div>
+        
+        <div class="meeting">
+  <div class="time">4:30 PM - 6:00 PM</div>
+  <div class="details">
+    <span class="subject"><a href="https://meet.google.com/yjg-bvte-ivs">The Contemporary World</a></span>
+    <span class="room classroom">Room 5201</span>
+  </div>
+</div>
+        <button class="back-button" onclick="goHome()">Back</button>
+    </div>
+
+    <!-- Tuesday Schedule -->
+    <div id="tuesday" class="schedule">
+        <h1>Tuesday's Schedule</h1>
+
+        <div class="meeting">
+  <div class="time">7:30 AM - 9:00 AM</div>
+  <div class="details">
+    <span class="subject"><a href="https://meet.google.com/ytm-dase-mza">Purposive Communication</a></span>
+    <span class="room classroom">Room 2506</span>
+  </div>
+</div>
+
+ <div class="meeting">
+  <div class="time">9:00 AM - 11:00 PM</div>
+  <div class="details">
+    <span class="subject"><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1">Movement Competency Training</a></span>
+    <span class="room rotc">Social Hall</span>
+  </div>
+</div>
+
+<div class="meeting">
+  <div class="time">1:30 PM - 3:00 PM</div>
+  <div class="details">
+    <span class="subject"><a href="https://meet.google.com/iro-xiqi-gjb">Introduction to Psychology</a></span>
+    <span class="room classroom">Room 2506</span>
+  </div>
+</div>
+
+<div class="meeting">
+  <div class="time">3:00 PM - 4:30 PM</div>
+  <div class="details">
+    <span class="subject"><a href="https://meet.google.com/cej-pxmo-sbo">Mathematics in the Modern World</a></span>
+    <span class="room classroom">Room 2506</span>
+  </div>
+</div>
+
+<div class="meeting">
+  <div class="time">4:30 PM - 6:00 PM</div>
+  <div class="details">
+    <span class="subject"><a href="https://meet.google.com/cej-pxmo-sbo">Art Appreciation</a></span>
+    <span class="room classroom">Room 2506</span>
+  </div>
+</div>
+
+<button class="back-button" onclick="goHome()">Back</button>
+    </div>
+
+    <!-- Wednesday Schedule -->
+    <div id="wednesday" class="schedule">
+        <h1>Wednesday's Schedule</h1>
+
+        <div class="meeting">
+  <div class="time">7:30 AM - 12:00 PM</div>
+  <div class="details">
+    <span class="subject"><a href="https://meet.google.com/rbi-xufc-ztx">General Biology</a></span>
+    <span class="room online">Online Class</span>
+  </div>
+</div>
+
+<div class="meeting">
+  <div class="time">4:30 AM - 6:00 PM</div>
+  <div class="details">
+    <span class="subject"><a href="https://meet.google.com/yjg-bvte-ivs">The Contemporary World</a></span>
+    <span class="room online">Online Class</span>
+  </div>
+</div>
+
+        <button class="back-button" onclick="goHome()">Back</button>
+    </div>
+
+    <!-- Thursday Schedule -->
+    <div id="thursday" class="schedule">
+        <h1>Thursday's Schedule</h1>
+
+       <div class="vacant">
+  <div class="details">
+    <span class="subject">IT'S A VACANT DAY!</span>
+  </div>
+</div>
+
+        <button class="back-button" onclick="goHome()">Back</button>
+    </div>
+
+    <!-- Friday Schedule -->
+    <div id="friday" class="schedule">
+        <h1>Friday's Schedule</h1>
+
+       <div class="meeting">
+  <div class="time">7:30 AM - 9:00 AM</div>
+  <div class="details">
+    <span class="subject"><a href="https://meet.google.com/ytm-dase-mza">Purposive Communication</a></span>
+    <span class="room online">Online Class</span>
+  </div>
+</div>
+
+ <div class="meeting">
+  <div class="time">10:00 AM - 11:00 AM</div>
+  <div class="details">
+    <span class="subject"><a href="https://meet.google.com/ejv-nkxa-zqs">Emillian Culture Formation</a></span>
+    <span class="room online">Online Class</span>
+  </div>
+</div>
+
+ <div class="meeting">
+  <div class="time">1:30 PM - 3:00 PM</div>
+  <div class="details">
+    <span class="subject"><a href="https://meet.google.com/iro-xiqi-gjb">Introduction to Psychology</a></span>
+    <span class="room online">Online Class</span>
+  </div>
+</div>
+
+ <div class="meeting">
+  <div class="time">3:00 PM - 4:30 PM</div>
+  <div class="details">
+    <span class="subject"><a href="https://meet.google.com/cej-pxmo-sbo">Mathematics in the Modern World</a></span>
+    <span class="room online">Online Class</span>
+  </div>
+</div>
+
+ <div class="meeting">
+  <div class="time">4:30 PM - 6:00 PM</div>
+  <div class="details">
+    <span class="subject"><a href="https://meet.google.com/cej-pxmo-sbo">Art Appreciation</a></span>
+    <span class="room online">Online Class</span>
+  </div>
+</div>
+        <button class="back-button" onclick="goHome()">Back</button>
+    </div>
+
+    <script>
+        function showSchedule(day) {
+            document.getElementById('home').style.display = 'none';
+            document.getElementById(day).classList.add('active');
+        }
+
+        function goHome() {
+            document.querySelectorAll('.schedule').forEach(schedule => {
+                schedule.classList.remove('active');
+            });
+            document.getElementById('home').style.display = 'flex';
+        }
+    </script>
+    <footer>
+    <p class="credits">
+        Designed and created by Steven Palco.
+        <span class="disclaimer"> (Disclaimer: This is for class use only. Do not share without permission)</span>
+    </p>
+</footer>
+
+<style>
+    .credits {
+        font-size: 0.8rem; 
+        color: gray; 
+        text-align: center;
+        margin: 10px 0;
+    }
+
+    .disclaimer {
+        display: none;
+        color: red; 
+        font-weight: bold;
+    }
+
+    .credits:hover .disclaimer {
+        display: inline; 
+    }
+</style>
+<script>
+    
+    const colorPalette = [
+        "#FFDEE9", "#B5FFFC", "#D5AAFF", "#FFB5E8", "#AFF8DB", 
+        "#85E3FF", "#B9FBC0", "#FFFFD1", "#FFABAB", "#FFC3A0"
+    ];
+
+    
+    function setRandomBackground() {
+        const randomColor = colorPalette[Math.floor(Math.random() * colorPalette.length)];
+        document.body.style.background = randomColor;
+    }
+
+    
+    window.onload = setRandomBackground;
+</script>
+
+</body>
+</html>
